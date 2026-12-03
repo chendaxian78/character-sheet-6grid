@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+build/
+.DS_Store
+
+# 生成过程产物（保留 assets/standard-outputs 下的标准图）
+*.prompt.txt
+*.preflight.json
+*.verify.json
+*.meta.json
+sheet_*.jpeg
+sheet_*.jpg

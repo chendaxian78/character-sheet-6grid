@@ -1,0 +1,27 @@
+name: skill-selfcheck
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Package selfcheck
+        run: python scripts/selfcheck.py
+
+      - name: Template selftest
+        run: python scripts/selftest_templates.py
+
+      - name: Syntax check
+        run: python -m py_compile scripts/*.py

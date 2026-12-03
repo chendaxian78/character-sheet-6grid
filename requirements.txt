@@ -1,0 +1,3 @@
+Pillow>=10.0
+# numpy 可选：有则加速校验，无则自动走纯 Python 路径
+# numpy>=1.24
